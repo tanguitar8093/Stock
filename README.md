@@ -38,8 +38,11 @@ source venv/bin/activate
 
 **Windows:**
 ```cmd
-python -m venv venv
-venv\Scripts\activate
+rm -rf venv && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+
+./venv/bin/python main.py
+
+./venv/bin/python plot_stocks.py
 ```
 
 ### 3. 安裝依賴套件

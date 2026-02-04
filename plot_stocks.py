@@ -6,9 +6,7 @@ import numpy as np
 
 # 在這裡設定股票代碼清單
 STOCK_SYMBOLS = [
-    '1101.TW',  # 台泥
-    '2330.TW',  # 台積電
-    'AAPL',     # 蘋果
+    'ADBE'
 ]
 
 # 設定功能開關
@@ -221,16 +219,19 @@ def plot_stock(symbol):
                 # Skip if any NaN
                 if np.isnan(diff_vals[i]) or np.isnan(diff_vals[i-1]):
                     continue
+                
+                s_val = short_ma_vals.iloc[i]
+                l_val = long_ma_vals.iloc[i]
                     
                 # Golden Cross
                 if diff_vals[i] > 0 and diff_vals[i-1] < 0:
                     golden_cross[i] = df['High'].iloc[i] * 1.02 
-                    print(f"  [訊號] {df.index[i].date()} 黃金交叉 (MA{CROSSOVER_SHORT_MA} > MA{CROSSOVER_LONG_MA})")
+                    print(f"  [訊號] {df.index[i].date()} 黃金交叉 (MA{CROSSOVER_SHORT_MA}={s_val:.2f} > MA{CROSSOVER_LONG_MA}={l_val:.2f})")
                 
                 # Death Cross
                 elif diff_vals[i] < 0 and diff_vals[i-1] > 0:
                     death_cross[i] = df['Low'].iloc[i] * 0.98
-                    print(f"  [訊號] {df.index[i].date()} 死亡交叉 (MA{CROSSOVER_SHORT_MA} < MA{CROSSOVER_LONG_MA})")
+                    print(f"  [訊號] {df.index[i].date()} 死亡交叉 (MA{CROSSOVER_SHORT_MA}={s_val:.2f} < MA{CROSSOVER_LONG_MA}={l_val:.2f})")
             
             if not all(np.isnan(golden_cross)):
                 addplots.append(mpf.make_addplot(golden_cross, type='scatter', markersize=100, marker='^', color='r'))
@@ -259,7 +260,7 @@ def plot_stock(symbol):
                     # 判斷跌破: 昨收 > 昨MA 且 今收 < 今MA
                     if close_prices[i-1] > ma_series[i-1] and close_prices[i] < ma_series[i]:
                         breakdown_signals[i] = df['High'].iloc[i] * 1.05 # 標示在更上方，避免跟黃金交叉重疊
-                        print(f"  [警告] {df.index[i].date()} {cfg['label']} (Close < MA{ma_val})")
+                        print(f"  [警告] {df.index[i].date()} {cfg['label']} (Close={close_prices[i]:.2f} < MA{ma_val}={ma_series[i]:.2f})")
                         found_signal = True
                         
                 if found_signal:

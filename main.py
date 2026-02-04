@@ -16,7 +16,10 @@ STOCK_ALERTS = {
     'ORCL': 150.0,
     'GOOGL': 330.0,
     'PLTR': 145,
-    'META': 590.0
+    'META': 590.0,
+    'TSM': 330,
+    'AAPL': 265,
+    'VTI': 335
 }
 
 ALERT_FILE = 'alerts.json'
